@@ -1,0 +1,18 @@
+{
+    "KPlugin": {
+        "Name": "Simple Gaps",
+        "Description": "Adds gaps around windows and screen edges.",
+        "Icon": "preferences-system-windows",
+        "Authors": [
+            { "Name": "Kepler Boyce" }
+        ],
+        "Id": "kwin-simple-gaps",
+        "Version": "1.0",
+        "License": "MIT",
+        "ServiceTypes": [
+            "KWin/Script"
+        ]
+    },
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}
