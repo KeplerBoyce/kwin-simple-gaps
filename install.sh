@@ -1,13 +1,22 @@
 #!/bin/bash
 
-PKG_DIR=$(pwd)/pkg
+PKG_DIR=$(pwd)
 PLUGIN_ID="kwin-simple-gaps"
 KTOOL="kpackagetool6"
+SCRIPT_PATH="/home/kepler/.local/share/kwin/scripts/$PLUGIN_ID"
 
-echo "Installing kwin-simple-gaps script..."
+echo "--- [Removing existing script]"
 
-$KTOOL --type KWin/Script --upgrade "$PKG_DIR" 2>/dev/null || \
-$KTOOL --type KWin/Script --install "$PKG_DIR"
+$KTOOL --type=KWin/Script --remove "$PLUGIN_ID"
 
-echo "Installed. You may need to disable/reenable the script in System Settings to see changes,"
-echo "    or run: 'qdbus org.kde.KWin /KWin reconfigure'"
+echo "--- [Deleting script directory]"
+
+if [ -d "$SCRIPT_PATH" ]; then
+    rm -r "$SCRIPT_PATH"
+fi
+
+echo "--- [Installing script]"
+
+$KTOOL --type=KWin/Script --install "$PKG_DIR"
+
+./reload.sh

@@ -1,18 +1,21 @@
 {
     "KPlugin": {
-        "Name": "Simple Gaps",
-        "Description": "Adds gaps around windows and screen edges.",
+        "Name": "KWin Simple Gaps",
+        "Description": "Simple script to add gaps to maximized and quicktiled windows.",
         "Icon": "preferences-system-windows",
+        
         "Authors": [
-            { "Name": "Kepler Boyce" }
+            {
+                "Email": "keplerboy@gmail.com",
+                "Name": "Kepler Boyce"
+            }
         ],
         "Id": "kwin-simple-gaps",
         "Version": "1.0",
-        "License": "MIT",
-        "ServiceTypes": [
-            "KWin/Script"
-        ]
+        "License": "GPLv3",
+        "Website": "https://github.com/KeplerBoyce/kwin-simple-gaps"
     },
     "X-Plasma-API": "javascript",
-    "X-Plasma-MainScript": "code/main.js"
+    "X-Plasma-MainScript": "code/main.js",
+    "KPackageStructure": "KWin/Script"
 }
